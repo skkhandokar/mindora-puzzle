@@ -26,7 +26,10 @@ jobs:
           channel: 'stable'
 
       - name: Install Dependencies
-        run: flutter pub get
+        run: |
+            flutter clean
+            flutter pub get
+            flutter precache --android
 
       - name: Create key.properties directly
         run: |
@@ -36,7 +39,7 @@ jobs:
           echo "storeFile=mindora-release-key.jks" >> android/app/key.properties
 
       - name: Build App Bundle (.aab)
-        run: flutter build appbundle --release --android-skip-build-dependency-validation
+        run: flutter build appbundle --release --android-skip-build-dependency-validation --stacktrace
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4.6.1
