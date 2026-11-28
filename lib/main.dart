@@ -16,6 +16,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'firebase_options.dart';
 
+String todayDateKey() {
+  final now = DateTime.now();
+  final y = now.year.toString().padLeft(4, '0');
+  final m = now.month.toString().padLeft(2, '0');
+  final d = now.day.toString().padLeft(2, '0');
+  return '$y-$m-$d';
+}
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
@@ -30,6 +38,360 @@ enum GameMode { single, hardcore, battle, coop, royale, tournament, dailyChallen
 enum IslandTheme { nature, winter, cyberpunk }
 enum Faction { none, fire, ice, energy }
 enum TileStyle { classic, neon, wooden, marble }
+enum AppLang { en, ar, fr, es, pt }
+
+// ==========================================
+// LOCALIZATION (EN, AR, FR, ES, PT)
+// ==========================================
+class AppStrings {
+  final AppLang lang;
+
+  AppStrings._(this.lang);
+
+  static AppLang fromLocale(Locale locale) {
+    switch (locale.languageCode.toLowerCase()) {
+      case 'ar':
+        return AppLang.ar;
+      case 'fr':
+        return AppLang.fr;
+      case 'es':
+        return AppLang.es;
+      case 'pt':
+        return AppLang.pt;
+      default:
+        return AppLang.en;
+    }
+  }
+
+  static AppStrings of(BuildContext context) {
+    final locale = Localizations.maybeLocaleOf(context) ?? ui.PlatformDispatcher.instance.locale;
+    return AppStrings._(fromLocale(locale));
+  }
+
+  bool get isRtl => lang == AppLang.ar;
+
+  static const Map<AppLang, Map<String, String>> _strings = {
+    AppLang.en: {
+      'app_title': 'MINDORA: PUZZLE QUEST',
+      'tagline': 'Connect & Solve',
+      'daily_challenge': 'DAILY CHALLENGE',
+      'quests_pass': 'Quests & Pass',
+      'clan_guild': 'Clan/Guild',
+      'trophies': 'Trophies',
+      'weekly_faction_war': 'WEEKLY FACTION WAR',
+      'leading': 'Leading',
+      'zone': 'ZONE',
+      'level': 'Level',
+      'practice_mode': 'Practice Mode',
+      'start_solo': 'START (SOLO)',
+      'practice': 'PRACTICE',
+      'tab_island': 'Island',
+      'tab_multi': 'Multiplayer',
+      'tab_store': 'Store',
+      'guide_title': 'Game Guide & How to Play 📖',
+      'guide_how_header': '🎮 How to Play',
+      'guide_how_1': 'Connect Start (S) to End (E): Tap tiles to rotate them 90° and align straight (I) and corner (L) paths.',
+      'guide_how_2': 'Connecting a Golden Star tile grants bonus IQ and counts toward Daily Quests.',
+      'guide_how_3': 'Use Undo to step back 1 move, or use Time Freeze, Auto-Row, and Hint when stuck.',
+      'guide_how_4': 'If time runs out or you lose a match, tap Retry Level to try again right away.',
+      'guide_ben_header': '🌟 Benefits',
+      'guide_ben_1': 'Grow your IQ and Net Worth by solving puzzles, completing quests, and winning matches; buy Silver, Gold, Cars, and Villas in the Store.',
+      'guide_ben_2': 'Cars and Villas generate passive IQ while you are away.',
+      'guide_ben_3': 'Fire Dragon (+10% IQ) and Ice Penguin (15s Freeze) activate special boosts during gameplay.',
+      'guide_ben_4': 'Unlock new Island landmarks every 5 zones and earn points for your Faction.',
+      'guide_modes_header': '⚔️ Game Modes & Social Features',
+      'guide_modes_1': 'Solo, Practice & Hardcore: Unlock new zones, practice older ones, or take on Hardcore.',
+      'guide_modes_2': 'Daily Challenge & Daily Quests: Play today\'s puzzle and daily missions for rewards.',
+      'guide_modes_3': 'Live 1v1 PvP & Flow Royale: Wager IQ (with AI Bot fallback when needed) and use Rematch or Share Score Card.',
+      'got_it': 'Got It!',
+      'daily_board_title': 'Daily Challenge Top 100 Speedboard ⚡',
+      'daily_board_sub': 'Today\'s scores only • Resets every day',
+      'no_daily_today': 'No records today yet! Be the first.',
+      'your_rank_today': 'Your Today\'s Rank',
+      'not_played_today': 'You haven\'t played today\'s challenge yet! 🎮',
+      'quests_title': 'Daily Quests & Battle Pass 🎯',
+      'quests_sub': 'Complete daily missions to earn bonus IQ and free power-ups!',
+      'q_solved_title': 'Solve 3 Puzzles Today',
+      'q_solved_reward': 'Reward: +250 IQ & 1x Undo',
+      'q_multi_title': 'Play 1 Battle or Royale Match',
+      'q_multi_reward': 'Reward: +200 IQ & 1x Time Freeze',
+      'q_golden_title': 'Collect 1 Golden Star Tile',
+      'q_golden_reward': 'Reward: +180 IQ & 1x Auto-Row',
+      'progress': 'Progress',
+      'claim': 'Claim',
+      'claimed': 'Claimed',
+      'locked': 'Locked',
+      'close': 'Close',
+      'retry_level': 'Retry Level',
+      'exit_lobby': 'Exit to Lobby',
+      'share_card': 'Share Card',
+      'rematch': 'Rematch',
+      'copy_card': 'Copy Card',
+      'normal_1x': 'Normal (1x)',
+      'collect_2x': 'Collect 2x ⭐',
+      'sign_in_store': 'Please Sign In or Register to buy items from the Store! 🔐',
+      'not_enough_iq': 'Not enough IQ! ❌',
+      'already_daily': 'You have already completed today\'s Daily Challenge! Come back tomorrow 🌟',
+      'sign_in_daily': 'Please sign in or register to play Daily Challenge! 🔐',
+    },
+    AppLang.ar: {
+      'app_title': 'ميندورا: كويست الألغاز',
+      'tagline': 'وصّل وحُلّ',
+      'daily_challenge': 'التحدي اليومي',
+      'quests_pass': 'المهام والتذكرة',
+      'clan_guild': 'العشيرة',
+      'trophies': 'الكؤوس',
+      'weekly_faction_war': 'حرب الفصائل الأسبوعية',
+      'leading': 'المتصدر',
+      'zone': 'المنطقة',
+      'level': 'المستوى',
+      'practice_mode': 'وضع التدريب',
+      'start_solo': 'ابدأ (فردي)',
+      'practice': 'تدريب',
+      'tab_island': 'الجزيرة',
+      'tab_multi': 'جماعي',
+      'tab_store': 'المتجر',
+      'guide_title': 'دليل اللعبة وطريقة اللعب 📖',
+      'guide_how_header': '🎮 طريقة اللعب',
+      'guide_how_1': 'وصّل البداية (S) بالنهاية (E): اضغط على القطع لتدويرها 90° ومطابقة المسارات المستقيمة (I) والزاوية (L).',
+      'guide_how_2': 'توصيل نجمة ذهبية يمنح نقاط IQ إضافية ويحسب ضمن المهام اليومية.',
+      'guide_how_3': 'استخدم التراجع (Undo) للعودة خطوة، أو تجميد الوقت والتعبئة التلقائية والتلميح عند الحاجة.',
+      'guide_how_4': 'إذا انتهى الوقت أو خسرت الجولة، اضغط على إعادة المحاولة للعب فوراً.',
+      'guide_ben_header': '🌟 المزايا',
+      'guide_ben_1': 'ارفع IQ وثروتك بحل الألغاز وإتمام المهام والفوز، واشترِ الفضة والذهب والسيارات والفلل من المتجر.',
+      'guide_ben_2': 'تولّد السيارات والفلل نقاط IQ تلقائياً أثناء غيابك.',
+      'guide_ben_3': 'تمنحك التنين الناري (+10% IQ) والبطريق الجليدي (تجميد 15 ثانية) قدرات نشطة داخل اللعب.',
+      'guide_ben_4': 'افتح معالم الجزيرة كل 5 مناطق وساهم في نقاط فصيلتك.',
+      'guide_modes_header': '⚔️ أوضاع اللعب والمزايا الاجتماعية',
+      'guide_modes_1': 'فردي وتدريب وهاردكور: افتح مناطق جديدة أو تدرب أو تحدّ الصعوبة القصوى.',
+      'guide_modes_2': 'التحدي اليومي والمهام: العب لغز اليوم وأكمل المهام للحصول على الجوائز.',
+      'guide_modes_3': 'مواجهات 1 ضد 1 ورويال: راهن بنقاط IQ واستخدم إعادة المواجهة أو مشاركة البطاقة.',
+      'got_it': 'فهمت!',
+      'daily_board_title': 'لوحة صدارة التحدي اليومي ⚡',
+      'daily_board_sub': 'نتائج اليوم فقط • تتجدد كل يوم',
+      'no_daily_today': 'لا توجد نتائج اليوم بعد! كن الأول.',
+      'your_rank_today': 'ترتيبك اليوم',
+      'not_played_today': 'لم تسجل نتيجة في تحدي اليوم بعد! 🎮',
+      'quests_title': 'المهام اليومية والتذكرة 🎯',
+      'quests_sub': 'أكمل المهام اليومية لربح IQ إضافي وقدرات مجانية!',
+      'q_solved_title': 'حل 3 ألغاز اليوم',
+      'q_solved_reward': 'الجائزة: +250 IQ و 1x تراجع',
+      'q_multi_title': 'العب مباراة باتل أو رويال واحدة',
+      'q_multi_reward': 'الجائزة: +200 IQ و 1x تجميد وقت',
+      'q_golden_title': 'اجمع قطعة نجمة ذهبية واحدة',
+      'q_golden_reward': 'الجائزة: +180 IQ و 1x تعبئة تلقائية',
+      'progress': 'التقدم',
+      'claim': 'استلام',
+      'claimed': 'تم الاستلام',
+      'locked': 'مغلق',
+      'close': 'إغلاق',
+      'retry_level': 'إعادة المحاولة',
+      'exit_lobby': 'العودة للردهة',
+      'share_card': 'مشاركة البطاقة',
+      'rematch': 'إعادة اللعب',
+      'copy_card': 'نسخ البطاقة',
+      'normal_1x': 'عادي (1x)',
+      'collect_2x': 'جمع 2x ⭐',
+      'sign_in_store': 'يرجى تسجيل الدخول أو إنشاء حساب للشراء من المتجر! 🔐',
+      'not_enough_iq': 'نقاط IQ غير كافية! ❌',
+      'already_daily': 'لقد أنهيت تحدي اليوم بالفعل! عد غداً 🌟',
+      'sign_in_daily': 'يرجى تسجيل الدخول للعب التحدي اليومي! 🔐',
+    },
+    AppLang.fr: {
+      'app_title': 'MINDORA : PUZZLE QUEST',
+      'tagline': 'Connecter & Résoudre',
+      'daily_challenge': 'DÉFI QUOTIDIEN',
+      'quests_pass': 'Quêtes & Passe',
+      'clan_guild': 'Clan / Guilde',
+      'trophies': 'Trophées',
+      'weekly_faction_war': 'GUERRE DE FACTIONS HEBDOMADAIRE',
+      'leading': 'En tête',
+      'zone': 'ZONE',
+      'level': 'Niveau',
+      'practice_mode': 'Mode Entraînement',
+      'start_solo': 'JOUER (SOLO)',
+      'practice': 'ENTRAÎNEMENT',
+      'tab_island': 'Île',
+      'tab_multi': 'Multijoueur',
+      'tab_store': 'Boutique',
+      'guide_title': 'Guide & Comment Jouer 📖',
+      'guide_how_header': '🎮 Comment Jouer',
+      'guide_how_1': 'Reliez Départ (S) à Arrivée (E) : touchez les tuiles pour les pivoter de 90° et aligner les chemins.',
+      'guide_how_2': 'Relier une tuile Étoile Dorée rapporte de l’IQ bonus et avance vos Quêtes Quotidiennes.',
+      'guide_how_3': 'Utilisez Annuler (Undo), Gel du Temps, Ligne Auto ou Indice selon vos besoins.',
+      'guide_how_4': 'En cas de défaite ou de temps écoulé, touchez Réessayer pour relancer immédiatement.',
+      'guide_ben_header': '🌟 Avantages',
+      'guide_ben_1': 'Augmentez votre IQ et votre valeur nette en résolvant des puzzles et en achetant des objets dans la boutique.',
+      'guide_ben_2': 'Les voitures et villas génèrent de l’IQ passif même hors ligne.',
+      'guide_ben_3': 'Dragon de Feu (+10% IQ) et Pingouin de Glace (Gel 15s) offrent des bonus actifs en jeu.',
+      'guide_ben_4': 'Débloquez des monuments sur l’île toutes les 5 zones et soutenez votre faction.',
+      'guide_modes_header': '⚔️ Modes & Fonctionnalités Sociales',
+      'guide_modes_1': 'Solo, Entraînement & Hardcore : débloquez des zones ou relevez des défis intenses.',
+      'guide_modes_2': 'Défi Quotidien & Quêtes : jouez chaque jour pour des récompenses.',
+      'guide_modes_3': '1v1 PvP & Flow Royale : pariez de l’IQ, demandez une revanche ou partagez votre carte.',
+      'got_it': 'Compris !',
+      'daily_board_title': 'Classement Défi Quotidien ⚡',
+      'daily_board_sub': 'Scores du jour uniquement • Réinitialisé chaque jour',
+      'no_daily_today': 'Aucun score aujourd’hui ! Soyez le premier.',
+      'your_rank_today': 'Votre rang aujourd’hui',
+      'not_played_today': 'Vous n’avez pas encore joué au défi du jour ! 🎮',
+      'quests_title': 'Quêtes Quotidiennes & Passe 🎯',
+      'quests_sub': 'Terminez les missions quotidiennes pour gagner de l’IQ et des bonus !',
+      'q_solved_title': 'Résoudre 3 puzzles aujourd’hui',
+      'q_solved_reward': 'Récompense : +250 IQ & 1x Annuler',
+      'q_multi_title': 'Jouer 1 match Battle ou Royale',
+      'q_multi_reward': 'Récompense : +200 IQ & 1x Gel du Temps',
+      'q_golden_title': 'Collecter 1 tuile Étoile Dorée',
+      'q_golden_reward': 'Récompense : +180 IQ & 1x Ligne Auto',
+      'progress': 'Progression',
+      'claim': 'Réclamer',
+      'claimed': 'Réclamé',
+      'locked': 'Bloqué',
+      'close': 'Fermer',
+      'retry_level': 'Réessayer',
+      'exit_lobby': 'Quitter',
+      'share_card': 'Partager',
+      'rematch': 'Revanche',
+      'copy_card': 'Copier',
+      'normal_1x': 'Normal (1x)',
+      'collect_2x': 'Prendre 2x ⭐',
+      'sign_in_store': 'Connectez-vous ou inscrivez-vous pour acheter dans la boutique ! 🔐',
+      'not_enough_iq': 'IQ insuffisant ! ❌',
+      'already_daily': 'Vous avez déjà terminé le défi du jour ! Revenez demain 🌟',
+      'sign_in_daily': 'Connectez-vous pour jouer au Défi Quotidien ! 🔐',
+    },
+    AppLang.es: {
+      'app_title': 'MINDORA: PUZZLE QUEST',
+      'tagline': 'Conecta y Resuelve',
+      'daily_challenge': 'RETO DIARIO',
+      'quests_pass': 'Misiones y Pase',
+      'clan_guild': 'Clan / Gremio',
+      'trophies': 'Trofeos',
+      'weekly_faction_war': 'GUERRA DE FACCIONES SEMANAL',
+      'leading': 'Liderando',
+      'zone': 'ZONA',
+      'level': 'Nivel',
+      'practice_mode': 'Modo Práctica',
+      'start_solo': 'JUGAR (SOLO)',
+      'practice': 'PRÁCTICA',
+      'tab_island': 'Isla',
+      'tab_multi': 'Multijugador',
+      'tab_store': 'Tienda',
+      'guide_title': 'Guía y Cómo Jugar 📖',
+      'guide_how_header': '🎮 Cómo Jugar',
+      'guide_how_1': 'Conecta Inicio (S) con Fin (E): toca las fichas para girarlas 90° y alinear los caminos.',
+      'guide_how_2': 'Conectar una ficha Estrella Dorada da IQ extra y cuenta para las Misiones Diarias.',
+      'guide_how_3': 'Usa Deshacer (Undo), Congelar Tiempo, Fila Auto o Pista cuando lo necesites.',
+      'guide_how_4': 'Si se acaba el tiempo o pierdes, toca Reintentar para jugar de nuevo al instante.',
+      'guide_ben_header': '🌟 Beneficios',
+      'guide_ben_1': 'Sube tu IQ y patrimonio resolviendo puzles, completando misiones y comprando en la tienda.',
+      'guide_ben_2': 'Los autos y villas generan IQ pasivo mientras estás desconectado.',
+      'guide_ben_3': 'Dragón de Fuego (+10% IQ) y Pingüino de Hielo (Congela 15s) activan mejoras en partida.',
+      'guide_ben_4': 'Desbloquea hitos en la isla cada 5 zonas y suma puntos para tu facción.',
+      'guide_modes_header': '⚔️ Modos y Funciones Sociales',
+      'guide_modes_1': 'Solo, Práctica y Hardcore: desbloquea zonas o supera desafíos difíciles.',
+      'guide_modes_2': 'Reto Diario y Misiones: juega cada día para obtener recompensas.',
+      'guide_modes_3': '1v1 PvP y Flow Royale: apuesta IQ, pide revancha o comparte tu tarjeta.',
+      'got_it': '¡Entendido!',
+      'daily_board_title': 'Tabla del Reto Diario ⚡',
+      'daily_board_sub': 'Solo puntuaciones de hoy • Se reinicia cada día',
+      'no_daily_today': '¡Aún no hay puntuaciones hoy! Sé el primero.',
+      'your_rank_today': 'Tu puesto hoy',
+      'not_played_today': '¡Aún no has jugado el reto de hoy! 🎮',
+      'quests_title': 'Misiones Diarias y Pase 🎯',
+      'quests_sub': '¡Completa misiones diarias para ganar IQ extra y potenciadores!',
+      'q_solved_title': 'Resuelve 3 puzles hoy',
+      'q_solved_reward': 'Recompensa: +250 IQ y 1x Deshacer',
+      'q_multi_title': 'Juega 1 partida Battle o Royale',
+      'q_multi_reward': 'Recompensa: +200 IQ y 1x Congelar',
+      'q_golden_title': 'Recoge 1 ficha Estrella Dorada',
+      'q_golden_reward': 'Recompensa: +180 IQ y 1x Fila Auto',
+      'progress': 'Progreso',
+      'claim': 'Reclamar',
+      'claimed': 'Reclamado',
+      'locked': 'Bloqueado',
+      'close': 'Cerrar',
+      'retry_level': 'Reintentar',
+      'exit_lobby': 'Salir',
+      'share_card': 'Compartir',
+      'rematch': 'Revancha',
+      'copy_card': 'Copiar',
+      'normal_1x': 'Normal (1x)',
+      'collect_2x': 'Cobrar 2x ⭐',
+      'sign_in_store': '¡Inicia sesión o regístrate para comprar en la tienda! 🔐',
+      'not_enough_iq': '¡No tienes suficiente IQ! ❌',
+      'already_daily': '¡Ya completaste el reto de hoy! Vuelve mañana 🌟',
+      'sign_in_daily': '¡Inicia sesión para jugar el Reto Diario! 🔐',
+    },
+    AppLang.pt: {
+      'app_title': 'MINDORA: PUZZLE QUEST',
+      'tagline': 'Conecte e Resolva',
+      'daily_challenge': 'DESAFIO DIÁRIO',
+      'quests_pass': 'Missões e Passe',
+      'clan_guild': 'Clã / Guilda',
+      'trophies': 'Troféus',
+      'weekly_faction_war': 'GUERRA DE FACÇÕES SEMANAL',
+      'leading': 'Liderando',
+      'zone': 'ZONA',
+      'level': 'Nível',
+      'practice_mode': 'Modo Treino',
+      'start_solo': 'JOGAR (SOLO)',
+      'practice': 'TREINO',
+      'tab_island': 'Ilha',
+      'tab_multi': 'Multijogador',
+      'tab_store': 'Loja',
+      'guide_title': 'Guia e Como Jogar 📖',
+      'guide_how_header': '🎮 Como Jogar',
+      'guide_how_1': 'Conecte Início (S) ao Fim (E): toque nas peças para girar 90° e alinhar os caminhos.',
+      'guide_how_2': 'Conectar uma Estrela Dourada dá IQ extra e conta para as Missões Diárias.',
+      'guide_how_3': 'Use Desfazer (Undo), Congelar Tempo, Linha Auto ou Dica quando precisar.',
+      'guide_how_4': 'Se o tempo acabar ou você perder, toque em Tentar Novamente na hora.',
+      'guide_ben_header': '🌟 Benefícios',
+      'guide_ben_1': 'Aumente seu IQ e patrimônio resolvendo puzzles, concluindo missões e comprando na loja.',
+      'guide_ben_2': 'Carros e vilas geram IQ passivo enquanto você está offline.',
+      'guide_ben_3': 'Dragão de Fogo (+10% IQ) e Pinguim de Gelo (Congela 15s) ativam bônus na partida.',
+      'guide_ben_4': 'Desbloqueie marcos na ilha a cada 5 zonas e pontue para sua facção.',
+      'guide_modes_header': '⚔️ Modos e Recursos Sociais',
+      'guide_modes_1': 'Solo, Treino e Hardcore: desbloqueie zonas ou enfrente desafios difíceis.',
+      'guide_modes_2': 'Desafio Diário e Missões: jogue todo dia para ganhar recompensas.',
+      'guide_modes_3': '1v1 PvP e Flow Royale: aposte IQ, peça revanche ou compartilhe seu cartão.',
+      'got_it': 'Entendi!',
+      'daily_board_title': 'Placar do Desafio Diário ⚡',
+      'daily_board_sub': 'Apenas pontuações de hoje • Reinicia todo dia',
+      'no_daily_today': 'Sem pontuações hoje ainda! Seja o primeiro.',
+      'your_rank_today': 'Sua posição hoje',
+      'not_played_today': 'Você ainda não jogou o desafio de hoje! 🎮',
+      'quests_title': 'Missões Diárias e Passe 🎯',
+      'quests_sub': 'Conclua missões diárias para ganhar IQ extra e poderes grátis!',
+      'q_solved_title': 'Resolva 3 puzzles hoje',
+      'q_solved_reward': 'Recompensa: +250 IQ e 1x Desfazer',
+      'q_multi_title': 'Jogue 1 partida Battle ou Royale',
+      'q_multi_reward': 'Recompensa: +200 IQ e 1x Congelar',
+      'q_golden_title': 'Colete 1 peça Estrela Dourada',
+      'q_golden_reward': 'Recompensa: +180 IQ e 1x Linha Auto',
+      'progress': 'Progresso',
+      'claim': 'Resgatar',
+      'claimed': 'Resgatado',
+      'locked': 'Bloqueado',
+      'close': 'Fechar',
+      'retry_level': 'Tentar Novamente',
+      'exit_lobby': 'Sair',
+      'share_card': 'Compartilhar',
+      'rematch': 'Revanche',
+      'copy_card': 'Copiar',
+      'normal_1x': 'Normal (1x)',
+      'collect_2x': 'Coletar 2x ⭐',
+      'sign_in_store': 'Faça login ou cadastre-se para comprar na loja! 🔐',
+      'not_enough_iq': 'IQ insuficiente! ❌',
+      'already_daily': 'Você já concluiu o desafio de hoje! Volte amanhã 🌟',
+      'sign_in_daily': 'Faça login para jogar o Desafio Diário! 🔐',
+    },
+  };
+
+  String t(String key) {
+    return _strings[lang]?[key] ?? _strings[AppLang.en]![key] ?? key;
+  }
+}
 
 // ==========================================
 // SOUND MANAGER
@@ -136,19 +498,30 @@ class FlowFixApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Mindora: Puzzle Quest',
-      theme: ThemeData(
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF0B0C10),
-        bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-          backgroundColor: Color(0xFF12141D),
-          selectedItemColor: Color(0xFF00E676),
-          unselectedItemColor: Colors.white54,
+    final strings = AppStrings.of(context);
+    return Directionality(
+      textDirection: strings.isRtl ? TextDirection.rtl : TextDirection.ltr,
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: strings.t('app_title'),
+        supportedLocales: const [
+          Locale('en'),
+          Locale('ar'),
+          Locale('fr'),
+          Locale('es'),
+          Locale('pt'),
+        ],
+        theme: ThemeData(
+          brightness: Brightness.dark,
+          scaffoldBackgroundColor: const Color(0xFF0B0C10),
+          bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+            backgroundColor: Color(0xFF12141D),
+            selectedItemColor: Color(0xFF00E676),
+            unselectedItemColor: Colors.white54,
+          ),
         ),
+        home: const SplashScreen(),
       ),
-      home: const SplashScreen(),
     );
   }
 }
@@ -182,6 +555,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     return Scaffold(
       backgroundColor: const Color(0xFF0B0C10),
       body: Center(
@@ -205,19 +579,20 @@ class _SplashScreenState extends State<SplashScreen> {
               child: const Icon(Icons.hub, size: 80, color: Color(0xFF00E676)),
             ),
             const SizedBox(height: 25),
-            const Text(
-              'MINDORA: PUZZLE QUEST',
-              style: TextStyle(
-                fontSize: 28,
+            Text(
+              strings.t('app_title'),
+              style: const TextStyle(
+                fontSize: 26,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 3,
+                letterSpacing: 2,
                 color: Colors.white,
               ),
+              textAlign: TextAlign.center,
             ),
             const SizedBox(height: 10),
-            const Text(
-              'Connect & Solve',
-              style: TextStyle(fontSize: 14, color: Colors.white54, letterSpacing: 1.5),
+            Text(
+              strings.t('tagline'),
+              style: const TextStyle(fontSize: 14, color: Colors.white54, letterSpacing: 1.5),
             ),
             const SizedBox(height: 40),
             const CircularProgressIndicator(color: Color(0xFF00E676)),
@@ -237,7 +612,7 @@ class MainLobbyScreen extends StatefulWidget {
   State<MainLobbyScreen> createState() => _MainLobbyScreenState();
 }
 
-class _MainLobbyScreenState extends State<MainLobbyScreen> {
+class _MainLobbyScreenState extends State<MainLobbyScreen> with WidgetsBindingObserver {
   int _currentTabIndex = 0;
   int completedZones = 0;
   int selectedZoneToPlay = 0;
@@ -272,7 +647,6 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
   int consecutiveWins = 0;
   int royaleWins = 0;
 
-  // Daily Quests & Battle Pass state
   int dailySolvedCount = 0;
   int dailyMultiMatchesCount = 0;
   int dailyGoldenCount = 0;
@@ -280,7 +654,6 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
   bool questMultiClaimed = false;
   bool questGoldenClaimed = false;
 
-  // Faction War weekly points
   int fireWarPoints = 1240;
   int iceWarPoints = 1180;
   int energyWarPoints = 1310;
@@ -309,14 +682,27 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _getDeviceCountry();
     _loadProgress();
     SoundManager.playTimedLobbyBGM();
   }
 
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeLocales(List<Locale>? locales) {
+    _getDeviceCountry();
+    if (mounted) setState(() {});
+  }
+
   Future<void> _saveDailyQuestState() async {
     final prefs = await SharedPreferences.getInstance();
-    final String todayStr = DateTime.now().toIso8601String().substring(0, 10);
+    final String todayStr = todayDateKey();
     await prefs.setString('quest_date', todayStr);
     await prefs.setInt('q_solved_cnt', dailySolvedCount);
     await prefs.setInt('q_multi_cnt', dailyMultiMatchesCount);
@@ -347,6 +733,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
   // DAILY QUESTS & BATTLE PASS DIALOG
   // ==========================================
   void _showDailyQuestsDialog() {
+    final strings = AppStrings.of(context);
     SoundManager.playClick();
     showDialog(
       context: context,
@@ -354,14 +741,14 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
         builder: (context, setDialogState) => AlertDialog(
           backgroundColor: const Color(0xFF1E1E2E),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: const Row(
+          title: Row(
             children: [
-              Icon(Icons.military_tech, color: Color(0xFF00E676)),
-              SizedBox(width: 8),
+              const Icon(Icons.military_tech, color: Color(0xFF00E676)),
+              const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Daily Quests & Battle Pass 🎯',
-                  style: TextStyle(color: Color(0xFF00E676), fontWeight: FontWeight.bold, fontSize: 17),
+                  strings.t('quests_title'),
+                  style: const TextStyle(color: Color(0xFF00E676), fontWeight: FontWeight.bold, fontSize: 17),
                 ),
               ),
             ],
@@ -370,15 +757,16 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
-                  'Complete daily missions to earn bonus IQ and free power-ups!',
-                  style: TextStyle(color: Colors.white70, fontSize: 12),
+                Text(
+                  strings.t('quests_sub'),
+                  style: const TextStyle(color: Colors.white70, fontSize: 12),
                 ),
                 const SizedBox(height: 14),
                 _buildQuestCard(
-                  title: 'Solve 3 Puzzles Today',
+                  strings: strings,
+                  title: strings.t('q_solved_title'),
                   progressText: '${min(dailySolvedCount, 3)} / 3',
-                  rewardText: 'Reward: +250 IQ & 1x Undo',
+                  rewardText: strings.t('q_solved_reward'),
                   isDone: dailySolvedCount >= 3,
                   isClaimed: questSolvedClaimed,
                   onClaim: () async {
@@ -392,14 +780,15 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                     setDialogState(() {});
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Claimed +250 IQ & 1x Undo! 🎉'), backgroundColor: Colors.green),
+                      SnackBar(content: Text('${strings.t('q_solved_reward')} 🎉'), backgroundColor: Colors.green),
                     );
                   },
                 ),
                 _buildQuestCard(
-                  title: 'Play 1 Battle or Royale Match',
+                  strings: strings,
+                  title: strings.t('q_multi_title'),
                   progressText: '${min(dailyMultiMatchesCount, 1)} / 1',
-                  rewardText: 'Reward: +200 IQ & 1x Time Freeze',
+                  rewardText: strings.t('q_multi_reward'),
                   isDone: dailyMultiMatchesCount >= 1,
                   isClaimed: questMultiClaimed,
                   onClaim: () async {
@@ -412,14 +801,15 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                     setDialogState(() {});
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Claimed +200 IQ & 1x Time Freeze! ❄️'), backgroundColor: Colors.green),
+                      SnackBar(content: Text('${strings.t('q_multi_reward')} ❄️'), backgroundColor: Colors.green),
                     );
                   },
                 ),
                 _buildQuestCard(
-                  title: 'Collect 1 Golden Star Tile',
+                  strings: strings,
+                  title: strings.t('q_golden_title'),
                   progressText: '${min(dailyGoldenCount, 1)} / 1',
-                  rewardText: 'Reward: +180 IQ & 1x Auto-Row',
+                  rewardText: strings.t('q_golden_reward'),
                   isDone: dailyGoldenCount >= 1,
                   isClaimed: questGoldenClaimed,
                   onClaim: () async {
@@ -432,7 +822,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                     setDialogState(() {});
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Claimed +180 IQ & 1x Auto-Row! ✨'), backgroundColor: Colors.green),
+                      SnackBar(content: Text('${strings.t('q_golden_reward')} ✨'), backgroundColor: Colors.green),
                     );
                   },
                 ),
@@ -446,7 +836,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                 SoundManager.playClick();
                 Navigator.pop(context);
               },
-              child: const Text('Close', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+              child: Text(strings.t('close'), style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
             ),
           ],
         ),
@@ -455,6 +845,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
   }
 
   Widget _buildQuestCard({
+    required AppStrings strings,
     required String title,
     required String progressText,
     required String rewardText,
@@ -481,7 +872,14 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
               children: [
                 Text(title, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13)),
                 const SizedBox(height: 2),
-                Text('Progress: $progressText', style: const TextStyle(color: Color(0xFF00E5FF), fontSize: 11)),
+                Text(
+                  '${strings.t('progress')}: $progressText',
+                  style: const TextStyle(
+                    color: Color(0xFF00E5FF),
+                    fontSize: 11,
+                    fontFeatures: [FontFeature.tabularFigures()],
+                  ),
+                ),
                 Text(rewardText, style: const TextStyle(color: Color(0xFFF9A826), fontSize: 11)),
               ],
             ),
@@ -494,7 +892,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
             ),
             onPressed: (!isDone || isClaimed) ? null : onClaim,
             child: Text(
-              isClaimed ? 'Claimed' : (isDone ? 'Claim' : 'Locked'),
+              isClaimed ? strings.t('claimed') : (isDone ? strings.t('claim') : strings.t('locked')),
               style: TextStyle(
                 color: isDone && !isClaimed ? Colors.black : Colors.white54,
                 fontWeight: FontWeight.bold,
@@ -510,7 +908,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
   // ==========================================
   // FACTION WAR BANNER (FIRE VS ICE VS ENERGY)
   // ==========================================
-  Widget _buildFactionWarBanner() {
+  Widget _buildFactionWarBanner(AppStrings strings) {
     final int maxPts = max(fireWarPoints, max(iceWarPoints, energyWarPoints));
     String leadingFaction = 'ENERGY ⚡';
     if (fireWarPoints == maxPts) leadingFaction = 'FIRE 🔥';
@@ -529,12 +927,12 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                '⚔️ WEEKLY FACTION WAR',
-                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
+              Text(
+                '⚔️ ${strings.t('weekly_faction_war')}',
+                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
               ),
               Text(
-                'Leading: $leadingFaction',
+                '${strings.t('leading')}: $leadingFaction',
                 style: const TextStyle(color: Color(0xFFF9A826), fontWeight: FontWeight.bold, fontSize: 11),
               ),
             ],
@@ -563,29 +961,35 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
       ),
       child: Text(
         '$label: $pts',
-        style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 11),
+        style: TextStyle(
+          color: color,
+          fontWeight: FontWeight.bold,
+          fontSize: 11,
+          fontFeatures: const [FontFeature.tabularFigures()],
+        ),
       ),
     );
   }
 
   // ==========================================
-  // UPDATED GAME GUIDE / HOW TO PLAY / BENEFITS
+  // LOCALIZED GAME GUIDE / HOW TO PLAY / BENEFITS
   // ==========================================
   void _showGameGuideDialog() {
+    final strings = AppStrings.of(context);
     SoundManager.playClick();
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
         backgroundColor: const Color(0xFF1E1E2E),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.menu_book_rounded, color: Color(0xFF00E676)),
-            SizedBox(width: 10),
+            const Icon(Icons.menu_book_rounded, color: Color(0xFF00E676)),
+            const SizedBox(width: 10),
             Expanded(
               child: Text(
-                'Game Guide & How to Play 📖',
-                style: TextStyle(color: Color(0xFF00E676), fontWeight: FontWeight.bold, fontSize: 18),
+                strings.t('guide_title'),
+                style: const TextStyle(color: Color(0xFF00E676), fontWeight: FontWeight.bold, fontSize: 18),
               ),
             ),
           ],
@@ -596,22 +1000,22 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _guideSectionHeader('🎮 How to Play (কীভাবে খেলবেন)'),
-                _guideBullet('Start (S) থেকে End (E) পর্যন্ত সংযোগ তৈরি করুন: টাইলগুলোর ওপর ট্যাপ করে ৯০ ডিগ্রি ঘোরান (I ও L আকৃতির পথ মিলিয়ে)।'),
-                _guideBullet('Golden Star টাইল সংযোগ করলে অতিরিক্ত +100 IQ ও Daily Quest প্রোগ্রেস যোগ হয়।'),
-                _guideBullet('ভুল টাইল ঘোরানো হলে Undo বাটন ব্যবহার করে ১ স্টেপ পেছনে যেতে পারেন; আর পাওয়ার-আপ হিসেবে আছে Time Freeze, Auto-Row/Magic এবং Hint।'),
-                _guideBullet('ম্যাচ হারলে বা সময় শেষ হলে সরাসরি Retry Level বাটন দিয়ে আবার চেষ্টা করতে পারবেন।'),
+                _guideSectionHeader(strings.t('guide_how_header')),
+                _guideBullet(strings.t('guide_how_1')),
+                _guideBullet(strings.t('guide_how_2')),
+                _guideBullet(strings.t('guide_how_3')),
+                _guideBullet(strings.t('guide_how_4')),
                 const SizedBox(height: 14),
-                _guideSectionHeader('🌟 Benefits (গেমের সুবিধাসমূহ)'),
-                _guideBullet('IQ & Net Worth বৃদ্ধি: পাজল সলভ, Daily Quests, Battle ও Royale জিতে IQ বাড়ান এবং স্টোর থেকে Silver, Gold, Supercar ও Villa কিনে Net Worth ও Global Rank বাড়ান।'),
-                _guideBullet('Offline Income: Supercar ও Luxury Villa থাকলে আপনি অফলাইনে থাকলেও প্রতি ঘণ্টায় স্বয়ংক্রিয়ভাবে IQ জমা হয়।'),
-                _guideBullet('Pet Abilities in Action: Fire Dragon (+10% IQ বোনাস) ও Ice Penguin (15s Time Freeze) গেমপ্লের সময় সক্রিয় ভিজ্যুয়াল ব্যাজসহ কাজ করে।'),
-                _guideBullet('Island Milestones & Faction War: প্রতি ৫ জোন পরপর Island-এ নতুন ল্যান্ডমার্ক যুক্ত হয়, আর Faction War-এ আপনার দলকে এগিয়ে নিতে পারেন।'),
+                _guideSectionHeader(strings.t('guide_ben_header')),
+                _guideBullet(strings.t('guide_ben_1')),
+                _guideBullet(strings.t('guide_ben_2')),
+                _guideBullet(strings.t('guide_ben_3')),
+                _guideBullet(strings.t('guide_ben_4')),
                 const SizedBox(height: 14),
-                _guideSectionHeader('⚔️ Game Modes & Social Features'),
-                _guideBullet('Solo, Practice & Hardcore: নতুন জোন আনলক করুন, পুরনো জোনে Practice করুন অথবা Hardcore চ্যালেঞ্জ নিন।'),
-                _guideBullet('Daily Challenge & Daily Quests: প্রতিদিন নতুন পাজল ও মিশন খেলে Speedboard ও Battle Pass রিওয়ার্ড নিন।'),
-                _guideBullet('Live 1v1 PvP & Flow Royale: IQ বেট ধরে লড়ুন (অনলাইন প্লেয়ার না থাকলে AI Bot ম্যাচ শুরু করবে) এবং ম্যাচ শেষে Rematch বা Score Share কার্ড ব্যবহার করুন।'),
+                _guideSectionHeader(strings.t('guide_modes_header')),
+                _guideBullet(strings.t('guide_modes_1')),
+                _guideBullet(strings.t('guide_modes_2')),
+                _guideBullet(strings.t('guide_modes_3')),
               ],
             ),
           ),
@@ -623,7 +1027,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
               SoundManager.playClick();
               Navigator.pop(context);
             },
-            child: const Text('Got It!', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+            child: Text(strings.t('got_it'), style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -665,8 +1069,8 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
     if (FirebaseAuth.instance.currentUser == null) {
       SoundManager.playClick();
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please Sign In or Register to buy items from the Store! 🔐'),
+        SnackBar(
+          content: Text(AppStrings.of(context).t('sign_in_store')),
           backgroundColor: Colors.redAccent,
         ),
       );
@@ -748,9 +1152,13 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
       const int flagOffset = 0x1F1E6;
       const int asciiOffset = 0x41;
       final String country = playerCountry.toUpperCase();
-      final int firstChar = country.codeUnitAt(0) - asciiOffset + flagOffset;
-      final int secondChar = country.codeUnitAt(1) - asciiOffset + flagOffset;
-      playerFlag = String.fromCharCode(firstChar) + String.fromCharCode(secondChar);
+      if (country.length == 2) {
+        final int firstChar = country.codeUnitAt(0) - asciiOffset + flagOffset;
+        final int secondChar = country.codeUnitAt(1) - asciiOffset + flagOffset;
+        playerFlag = String.fromCharCode(firstChar) + String.fromCharCode(secondChar);
+      } else {
+        playerFlag = '🌍';
+      }
     } catch (_) {
       playerCountry = 'US';
       playerFlag = '🇺🇸';
@@ -812,8 +1220,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
       await prefs.setString('last_login', now.toIso8601String());
       await prefs.setInt('login_streak', currentStreak);
 
-      // Load daily quests state & reset if date changed
-      final String todayStr = now.toIso8601String().substring(0, 10);
+      final String todayStr = todayDateKey();
       final String savedQuestDate = prefs.getString('quest_date') ?? '';
       if (savedQuestDate != todayStr) {
         dailySolvedCount = 0;
@@ -1111,9 +1518,9 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
     }
 
     if (completedZones >= 5) {
-  landmarks.add(const SizedBox(width: 12));
-  landmarks.add(const Icon(Icons.edit, color: Colors.cyanAccent, size: 36));
-}
+      landmarks.add(const SizedBox(width: 12));
+      landmarks.add(const Icon(Icons.edit, color: Colors.cyanAccent, size: 36));
+    }
     if (completedZones >= 10) {
       landmarks.add(const SizedBox(width: 10));
       landmarks.add(const Icon(Icons.wb_incandescent, color: Colors.amber, size: 38));
@@ -1167,7 +1574,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
     if (!_ensureAuthenticatedForStore()) return;
     SoundManager.playClick();
     if (totalIQ < 300) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Not enough IQ!')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppStrings.of(context).t('not_enough_iq'))));
       return;
     }
     _updateInventory(0, 0, -300);
@@ -1287,7 +1694,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                 SoundManager.playClick();
                 Navigator.pop(context);
               },
-              child: const Text('Close', style: TextStyle(color: Colors.black)),
+              child: Text(AppStrings.of(context).t('close'), style: const TextStyle(color: Colors.black)),
             ),
           ],
         ),
@@ -1325,7 +1732,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
               SoundManager.playClick();
               Navigator.pop(context);
             },
-            child: const Text('Close', style: TextStyle(color: Colors.black)),
+            child: Text(AppStrings.of(context).t('close'), style: const TextStyle(color: Colors.black)),
           ),
         ],
       ),
@@ -1996,9 +2403,14 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
     );
   }
 
+  // ==========================================
+  // DAILY LEADERBOARD — TODAY ONLY & RESETS DAILY
+  // ==========================================
   void _showDailyLeaderboard() {
+    final strings = AppStrings.of(context);
     SoundManager.playClick();
     final User? currentUser = FirebaseAuth.instance.currentUser;
+    final String todayKey = todayDateKey();
 
     showModalBottomSheet(
       context: context,
@@ -2014,20 +2426,22 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
-              const Text(
-                'Daily Challenge Top 100 Speedboard ⚡',
-                style: TextStyle(color: Color(0xFF00E5FF), fontSize: 18, fontWeight: FontWeight.bold),
+              Text(
+                strings.t('daily_board_title'),
+                style: const TextStyle(color: Color(0xFF00E5FF), fontSize: 18, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
               ),
               const SizedBox(height: 5),
-              const Text(
-                'Ranked by best daily score (Resets daily)',
-                style: TextStyle(color: Colors.white54, fontSize: 11),
+              Text(
+                strings.t('daily_board_sub'),
+                style: const TextStyle(color: Colors.white54, fontSize: 11),
               ),
               const SizedBox(height: 15),
               Expanded(
                 child: StreamBuilder<QuerySnapshot>(
                   stream: FirebaseFirestore.instance
                       .collection('daily_scores')
+                      .where('date_str', isEqualTo: todayKey)
                       .orderBy('score_points', descending: true)
                       .limit(100)
                       .snapshots(),
@@ -2036,12 +2450,28 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                       return const Center(child: CircularProgressIndicator(color: Color(0xFF00E5FF)));
                     }
                     if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-                      return const Center(
-                        child: Text('No records today yet! Be the first.', style: TextStyle(color: Colors.white54)),
+                      return Center(
+                        child: Text(
+                          strings.t('no_daily_today'),
+                          style: const TextStyle(color: Colors.white54),
+                        ),
                       );
                     }
 
-                    final docs = snapshot.data!.docs;
+                    final docs = snapshot.data!.docs.where((d) {
+                      final map = d.data() as Map<String, dynamic>;
+                      return map['date_str'] == todayKey;
+                    }).toList();
+
+                    if (docs.isEmpty) {
+                      return Center(
+                        child: Text(
+                          strings.t('no_daily_today'),
+                          style: const TextStyle(color: Colors.white54),
+                        ),
+                      );
+                    }
+
                     int myRank = -1;
                     if (currentUser != null) {
                       for (int i = 0; i < docs.length; i++) {
@@ -2066,11 +2496,18 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text(
-                                  myRank != -1
-                                      ? 'Your Today\'s Rank: #$myRank 🏆'
-                                      : 'You haven\'t played today\'s challenge yet! 🎮',
-                                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
+                                Flexible(
+                                  child: Text(
+                                    myRank != -1
+                                        ? '${strings.t('your_rank_today')}: #$myRank 🏆'
+                                        : strings.t('not_played_today'),
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13,
+                                      fontFeatures: [FontFeature.tabularFigures()],
+                                    ),
+                                  ),
                                 ),
                               ],
                             ),
@@ -2099,7 +2536,11 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                                       children: [
                                         Text(
                                           '#${index + 1}',
-                                          style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.amber),
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.amber,
+                                            fontFeatures: [FontFeature.tabularFigures()],
+                                          ),
                                         ),
                                         const SizedBox(width: 12),
                                         Column(
@@ -2119,7 +2560,11 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                                     ),
                                     Text(
                                       '${data['score_points']} pts',
-                                      style: const TextStyle(color: Color(0xFF00E676), fontWeight: FontWeight.bold),
+                                      style: const TextStyle(
+                                        color: Color(0xFF00E676),
+                                        fontWeight: FontWeight.bold,
+                                        fontFeatures: [FontFeature.tabularFigures()],
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -2242,7 +2687,14 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                 children: [
                   SizedBox(
                     width: 35,
-                    child: Text('#$rank', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.amber)),
+                    child: Text(
+                      '#$rank',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.amber,
+                        fontFeatures: [FontFeature.tabularFigures()],
+                      ),
+                    ),
                   ),
                   Text(flag),
                   const SizedBox(width: 5),
@@ -2262,11 +2714,21 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                 children: [
                   Text(
                     '👑 Royale Wins: $rWins',
-                    style: const TextStyle(color: Color(0xFFF9A826), fontWeight: FontWeight.bold, fontSize: 12),
+                    style: const TextStyle(
+                      color: Color(0xFFF9A826),
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                      fontFeatures: [FontFeature.tabularFigures()],
+                    ),
                   ),
                   Text(
                     'Net Worth: \$$score',
-                    style: const TextStyle(color: Color(0xFF00E676), fontWeight: FontWeight.bold, fontSize: 11),
+                    style: const TextStyle(
+                      color: Color(0xFF00E676),
+                      fontWeight: FontWeight.bold,
+                      fontSize: 11,
+                      fontFeatures: [FontFeature.tabularFigures()],
+                    ),
                   ),
                 ],
               ),
@@ -2335,8 +2797,8 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                 SoundManager.playClick();
                 if (totalIQ < selectedBet) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Not enough IQ for this bet! ❌', style: TextStyle(color: Colors.white)),
+                    SnackBar(
+                      content: Text(AppStrings.of(context).t('not_enough_iq'), style: const TextStyle(color: Colors.white)),
                       backgroundColor: Colors.red,
                     ),
                   );
@@ -2360,7 +2822,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
     if (mode == GameMode.battle) {
       if (totalIQ < betAmount) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Not enough IQ for this bet! ❌'), backgroundColor: Colors.red),
+          SnackBar(content: Text(AppStrings.of(context).t('not_enough_iq')), backgroundColor: Colors.red),
         );
         return;
       }
@@ -2576,12 +3038,13 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
   }
 
   void _startGame(GameMode mode) async {
+    final strings = AppStrings.of(context);
     if (mode == GameMode.dailyChallenge) {
       final User? currentUser = FirebaseAuth.instance.currentUser;
       if (currentUser == null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Please sign in or register to play Daily Challenge! 🔐'),
+          SnackBar(
+            content: Text(strings.t('sign_in_daily')),
             backgroundColor: Colors.orange,
           ),
         );
@@ -2591,14 +3054,14 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
 
       final prefs = await SharedPreferences.getInstance();
       final String lastPlayedDate = prefs.getString('last_daily_date') ?? '';
-      final String todayStr = DateTime.now().toIso8601String().substring(0, 10);
+      final String todayStr = todayDateKey();
       if (lastPlayedDate == todayStr) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-              'You have already completed today\'s Daily Challenge! Come back tomorrow 🌟',
-              style: TextStyle(color: Colors.white),
+              strings.t('already_daily'),
+              style: const TextStyle(color: Colors.white),
             ),
             backgroundColor: Colors.red,
           ),
@@ -2691,7 +3154,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
         }
       } else if (mode == GameMode.dailyChallenge && result['iq'] > 0) {
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('last_daily_date', DateTime.now().toIso8601String().substring(0, 10));
+        await prefs.setString('last_daily_date', todayDateKey());
         setState(() => dailySolvedCount++);
         await _saveDailyQuestState();
         await _recordFactionContribution(40);
@@ -2902,13 +3365,12 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
     final bool isLoggedIn = FirebaseAuth.instance.currentUser != null;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: const BoxDecoration(
         color: Color(0xFF12141D),
         border: Border(bottom: BorderSide(color: Colors.white10)),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Expanded(
             child: GestureDetector(
@@ -2925,14 +3387,14 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                     child: playerImageBytes != null
                         ? ClipRRect(
                             borderRadius: BorderRadius.circular(8),
-                            child: Image.memory(playerImageBytes!, width: 28, height: 28, fit: BoxFit.cover),
+                            child: Image.memory(playerImageBytes!, width: 26, height: 26, fit: BoxFit.cover),
                           )
                         : (playerImagePath.isNotEmpty && playerImagePath.startsWith('http')
                             ? ClipRRect(
                                 borderRadius: BorderRadius.circular(8),
-                                child: Image.network(playerImagePath, width: 28, height: 28, fit: BoxFit.cover),
+                                child: Image.network(playerImagePath, width: 26, height: 26, fit: BoxFit.cover),
                               )
-                            : Text(playerAvatar, style: const TextStyle(fontSize: 20))),
+                            : Text(playerAvatar, style: const TextStyle(fontSize: 18))),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -2941,10 +3403,10 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                       children: [
                         Text(
                           '$playerFlag ${clanName.isNotEmpty ? '[$clanName] $playerName' : playerName} ${activePet == 1 ? '🐲' : (activePet == 2 ? '🐧' : '🧠')}',
-                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12.5),
+                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
                           overflow: TextOverflow.ellipsis,
                         ),
-                        Text(getRankName(), style: TextStyle(color: getRankColor(), fontSize: 10.5)),
+                        Text(getRankName(), style: TextStyle(color: getRankColor(), fontSize: 10)),
                       ],
                     ),
                   ),
@@ -2952,69 +3414,76 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
               ),
             ),
           ),
-          Row(
-            children: [
-              IconButton(
-                icon: const Icon(Icons.help_outline, color: Color(0xFF00E676), size: 20),
-                tooltip: 'Game Guide & How to Play',
-                onPressed: _showGameGuideDialog,
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+            icon: const Icon(Icons.help_outline, color: Color(0xFF00E676), size: 20),
+            onPressed: _showGameGuideDialog,
+          ),
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+            icon: Icon(
+              SoundManager.isMuted ? Icons.volume_off : Icons.volume_up,
+              color: SoundManager.isMuted ? Colors.redAccent : const Color(0xFF00E676),
+              size: 20,
+            ),
+            onPressed: () async {
+              await SoundManager.toggleMute();
+              setState(() {});
+            },
+          ),
+          PopupMenuButton<String>(
+            padding: EdgeInsets.zero,
+            color: const Color(0xFF1E1E2E),
+            icon: const Icon(Icons.more_vert, color: Colors.white70, size: 20),
+            onSelected: (value) async {
+              if (value == 'audio') _showAudioSettingsDialog();
+              if (value == 'achievements') _showAchievementsDialog();
+              if (value == 'friends') _showFriendsDialog();
+              if (value == 'auth') {
+                if (isLoggedIn) {
+                  await FirebaseAuth.instance.signOut();
+                  setState(() {
+                    totalIQ = 0;
+                    completedZones = 0;
+                    selectedZoneToPlay = 0;
+                    playerName = 'Player';
+                    royaleWins = 0;
+                  });
+                  _loadProgress();
+                  if (!mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Successfully signed out! 🔒'), backgroundColor: Colors.orange),
+                  );
+                } else {
+                  _showEmailAuthDialog();
+                }
+              }
+            },
+            itemBuilder: (_) => [
+              const PopupMenuItem(value: 'audio', child: Text('🎵 Audio Settings')),
+              const PopupMenuItem(value: 'achievements', child: Text('🏆 Achievements')),
+              const PopupMenuItem(value: 'friends', child: Text('👥 Friends & Invites')),
+              PopupMenuItem(
+                value: 'auth',
+                child: Text(isLoggedIn ? '🔒 Sign Out' : '🔐 Sign In / Register'),
               ),
-              IconButton(
-                icon: Icon(
-                  SoundManager.isMuted ? Icons.volume_off : Icons.volume_up,
-                  color: SoundManager.isMuted ? Colors.redAccent : const Color(0xFF00E676),
-                  size: 20,
-                ),
-                onPressed: () async {
-                  await SoundManager.toggleMute();
-                  setState(() {});
-                },
-              ),
-              IconButton(
-                icon: const Icon(Icons.settings_outlined, color: Colors.white70, size: 20),
-                onPressed: _showAudioSettingsDialog,
-              ),
-              IconButton(
-                icon: const Icon(Icons.emoji_events, color: Color(0xFFF9A826), size: 20),
-                onPressed: _showAchievementsDialog,
-              ),
-              IconButton(
-                icon: const Icon(Icons.group_add, color: Color(0xFF00E5FF), size: 20),
-                tooltip: 'Friends & Invites',
-                onPressed: _showFriendsDialog,
-              ),
-              IconButton(
-                icon: Icon(
-                  isLoggedIn ? Icons.logout : Icons.login,
-                  color: isLoggedIn ? Colors.redAccent : const Color(0xFF00E5FF),
-                  size: 20,
-                ),
-                tooltip: isLoggedIn ? 'Sign Out' : 'Sign In / Register',
-                onPressed: () async {
-                  if (isLoggedIn) {
-                    await FirebaseAuth.instance.signOut();
-                    setState(() {
-                      totalIQ = 0;
-                      completedZones = 0;
-                      selectedZoneToPlay = 0;
-                      playerName = 'Player';
-                      royaleWins = 0;
-                    });
-                    _loadProgress();
-                    if (!mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Successfully signed out! 🔒'), backgroundColor: Colors.orange),
-                    );
-                  } else {
-                    _showEmailAuthDialog();
-                  }
-                },
-              ),
-              const SizedBox(width: 2),
-              const Icon(Icons.account_balance_wallet, color: Color(0xFF00E5FF), size: 16),
-              const SizedBox(width: 2),
-              Text('$totalIQ', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
             ],
+          ),
+          const SizedBox(width: 4),
+          const Icon(Icons.account_balance_wallet, color: Color(0xFF00E5FF), size: 15),
+          const SizedBox(width: 3),
+          Text(
+            '$totalIQ',
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 12,
+              fontFeatures: [FontFeature.tabularFigures()],
+            ),
           ),
         ],
       ),
@@ -3022,6 +3491,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
   }
 
   Widget _buildIslandTab() {
+    final strings = AppStrings.of(context);
     final int islandProgress = completedZones > 3 ? 3 : completedZones;
     final bool isPractice = selectedZoneToPlay < completedZones;
 
@@ -3048,14 +3518,17 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                               borderRadius: BorderRadius.circular(15),
                               boxShadow: [BoxShadow(color: Colors.redAccent.withOpacity(0.3), blurRadius: 10)],
                             ),
-                            child: const Row(
+                            child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.flash_on, color: Colors.white, size: 20),
-                                SizedBox(width: 6),
-                                Text(
-                                  'DAILY CHALLENGE',
-                                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
+                                const Icon(Icons.flash_on, color: Colors.white, size: 20),
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Text(
+                                    strings.t('daily_challenge'),
+                                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
                               ],
                             ),
@@ -3082,38 +3555,61 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      ElevatedButton.icon(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF1A1C29),
-                          side: const BorderSide(color: Color(0xFF00E676)),
+                      Flexible(
+                        child: ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF1A1C29),
+                            side: const BorderSide(color: Color(0xFF00E676)),
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                          ),
+                          icon: const Icon(Icons.task_alt, color: Color(0xFF00E676), size: 16),
+                          label: Text(
+                            strings.t('quests_pass'),
+                            style: const TextStyle(color: Colors.white, fontSize: 11),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          onPressed: _showDailyQuestsDialog,
                         ),
-                        icon: const Icon(Icons.task_alt, color: Color(0xFF00E676), size: 17),
-                        label: const Text('Quests & Pass', style: TextStyle(color: Colors.white, fontSize: 11.5)),
-                        onPressed: _showDailyQuestsDialog,
                       ),
-                      ElevatedButton.icon(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF1A1C29),
-                          side: const BorderSide(color: Color(0xFF00E5FF)),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF1A1C29),
+                            side: const BorderSide(color: Color(0xFF00E5FF)),
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                          ),
+                          icon: const Icon(Icons.shield, color: Color(0xFF00E5FF), size: 16),
+                          label: Text(
+                            strings.t('clan_guild'),
+                            style: const TextStyle(color: Colors.white, fontSize: 11),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          onPressed: _showClanDialog,
                         ),
-                        icon: const Icon(Icons.shield, color: Color(0xFF00E5FF), size: 17),
-                        label: const Text('Clan/Guild', style: TextStyle(color: Colors.white, fontSize: 11.5)),
-                        onPressed: _showClanDialog,
                       ),
-                      ElevatedButton.icon(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF1A1C29),
-                          side: const BorderSide(color: Color(0xFFF9A826)),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF1A1C29),
+                            side: const BorderSide(color: Color(0xFFF9A826)),
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                          ),
+                          icon: const Icon(Icons.emoji_events, color: Color(0xFFF9A826), size: 16),
+                          label: Text(
+                            strings.t('trophies'),
+                            style: const TextStyle(color: Colors.white, fontSize: 11),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          onPressed: _showTrophyRoomDialog,
                         ),
-                        icon: const Icon(Icons.emoji_events, color: Color(0xFFF9A826), size: 17),
-                        label: const Text('Trophies', style: TextStyle(color: Colors.white, fontSize: 11.5)),
-                        onPressed: _showTrophyRoomDialog,
                       ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 12),
-                _buildFactionWarBanner(),
+                _buildFactionWarBanner(strings),
                 const SizedBox(height: 18),
                 Stack(
                   alignment: Alignment.bottomCenter,
@@ -3224,18 +3720,27 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                       child: Column(
                         children: [
                           Text(
-                            'ZONE ${selectedZoneToPlay + 1}',
-                            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
+                            '${strings.t('zone')} ${selectedZoneToPlay + 1}',
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                              fontFeatures: [FontFeature.tabularFigures()],
+                            ),
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Level: ${selectedZoneToPlay + 1}',
-                            style: const TextStyle(fontSize: 12, color: Colors.white70),
+                            '${strings.t('level')}: ${selectedZoneToPlay + 1}',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Colors.white70,
+                              fontFeatures: [FontFeature.tabularFigures()],
+                            ),
                           ),
                           if (isPractice)
-                            const Text(
-                              'Practice Mode',
-                              style: TextStyle(color: Colors.blueAccent, fontSize: 10, fontWeight: FontWeight.bold),
+                            Text(
+                              strings.t('practice_mode'),
+                              style: const TextStyle(color: Colors.blueAccent, fontSize: 10, fontWeight: FontWeight.bold),
                             ),
                         ],
                       ),
@@ -3301,12 +3806,12 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
                     ),
                     child: Center(
                       child: Text(
-                        isPractice ? 'PRACTICE' : 'START (SOLO)',
+                        isPractice ? strings.t('practice') : strings.t('start_solo'),
                         style: const TextStyle(
                           color: Colors.black,
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: 2,
+                          letterSpacing: 1.5,
                         ),
                       ),
                     ),
@@ -3435,6 +3940,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
   }
 
   Widget _buildStoreTab() {
+    final strings = AppStrings.of(context);
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
@@ -3720,7 +4226,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
             } else {
               SoundManager.playClick();
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Not enough IQ! ❌'), backgroundColor: Colors.red),
+                SnackBar(content: Text(AppStrings.of(context).t('not_enough_iq')), backgroundColor: Colors.red),
               );
             }
           },
@@ -3732,6 +4238,7 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
     if (isLoading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator(color: Color(0xFF00E676))));
     }
@@ -3748,10 +4255,10 @@ class _MainLobbyScreenState extends State<MainLobbyScreen> {
           SoundManager.playClick();
           setState(() => _currentTabIndex = index);
         },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.terrain), label: 'Island'),
-          BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Multiplayer'),
-          BottomNavigationBarItem(icon: Icon(Icons.storefront), label: 'Store'),
+        items: [
+          BottomNavigationBarItem(icon: const Icon(Icons.terrain), label: strings.t('tab_island')),
+          BottomNavigationBarItem(icon: const Icon(Icons.people), label: strings.t('tab_multi')),
+          BottomNavigationBarItem(icon: const Icon(Icons.storefront), label: strings.t('tab_store')),
         ],
       ),
     );
@@ -4029,9 +4536,6 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
     }
   }
 
-  // ==========================================
-  // UNDO LAST MOVE
-  // ==========================================
   void _undoLastMove() {
     if (isSolved || timeLeft == 0) return;
     if (_moveHistory.isEmpty) {
@@ -4335,10 +4839,8 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
     return false;
   }
 
-  // ==========================================
-  // SHARE SCORE CARD DIALOG
-  // ==========================================
   void _showShareScoreCard(int iqEarned) {
+    final strings = AppStrings.of(context);
     SoundManager.playClick();
     final String shareSummary =
         'Mindora: Puzzle Quest | Player: ${widget.playerName} | Mode: ${widget.mode.name.toUpperCase()} | Level: ${widget.levelIndex + 1} | Earned: +$iqEarned IQ | Net Worth: \$${widget.totalNetWorth}';
@@ -4348,9 +4850,9 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
       builder: (_) => AlertDialog(
         backgroundColor: const Color(0xFF1A1C29),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        title: const Text(
-          '📣 Share Score Card',
-          style: TextStyle(color: Color(0xFF00E5FF), fontWeight: FontWeight.bold),
+        title: Text(
+          '📣 ${strings.t('share_card')}',
+          style: const TextStyle(color: Color(0xFF00E5FF), fontWeight: FontWeight.bold),
         ),
         content: Container(
           padding: const EdgeInsets.all(14),
@@ -4379,12 +4881,12 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Close', style: TextStyle(color: Colors.white54)),
+            child: Text(strings.t('close'), style: const TextStyle(color: Colors.white54)),
           ),
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF00E5FF)),
             icon: const Icon(Icons.copy, color: Colors.black, size: 16),
-            label: const Text('Copy Card', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+            label: Text(strings.t('copy_card'), style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: shareSummary));
               if (!context.mounted) return;
@@ -4399,10 +4901,8 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
     );
   }
 
-  // ==========================================
-  // GAME OVER DIALOG (WITH RETRY LEVEL)
-  // ==========================================
   void _showGameOverDialog(String title, String message, int penaltyIQ) {
+    final strings = AppStrings.of(context);
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -4414,7 +4914,7 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF00E676)),
             icon: const Icon(Icons.refresh, color: Colors.black, size: 18),
-            label: const Text('Retry Level', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+            label: Text(strings.t('retry_level'), style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
             onPressed: () {
               SoundManager.playClick();
               Navigator.pop(context);
@@ -4435,17 +4935,15 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
                 'goldenCollected': goldenCollected,
               });
             },
-            child: const Text('Exit to Lobby', style: TextStyle(color: Colors.white)),
+            child: Text(strings.t('exit_lobby'), style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
     );
   }
 
-  // ==========================================
-  // WIN DIALOG (WITH REMATCH & SHARE CARD)
-  // ==========================================
   void _showWinDialog() async {
+    final strings = AppStrings.of(context);
     if (widget.mode == GameMode.dailyChallenge) {
       int totalPuzzleTiles = 0;
       for (var row in grid) {
@@ -4498,7 +4996,7 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
       int scorePoints = 10000 - (timeTaken * 10) - (hintsTaken * 300) - (totalFrozenSeconds * 5) - (moves * 2);
       if (scorePoints < 10) scorePoints = 10;
 
-      final String todayDateStr = DateTime.now().toIso8601String().substring(0, 10);
+      final String todayDateStr = todayDateKey();
 
       try {
         final User? user = FirebaseAuth.instance.currentUser;
@@ -4596,7 +5094,12 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
               const SizedBox(height: 15),
               Text(
                 '+$calculatedIQ IQ',
-                style: const TextStyle(color: Color(0xFF00E676), fontSize: 32, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  color: Color(0xFF00E676),
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  fontFeatures: [FontFeature.tabularFigures()],
+                ),
               ),
               const SizedBox(height: 12),
               Row(
@@ -4604,13 +5107,13 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
                 children: [
                   TextButton.icon(
                     icon: const Icon(Icons.share, color: Color(0xFF00E5FF), size: 16),
-                    label: const Text('Share Card', style: TextStyle(color: Color(0xFF00E5FF), fontSize: 12)),
+                    label: Text(strings.t('share_card'), style: const TextStyle(color: Color(0xFF00E5FF), fontSize: 12)),
                     onPressed: () => _showShareScoreCard(calculatedIQ),
                   ),
                   if (widget.mode == GameMode.battle)
                     TextButton.icon(
                       icon: const Icon(Icons.replay, color: Color(0xFFF9A826), size: 16),
-                      label: const Text('Rematch', style: TextStyle(color: Color(0xFFF9A826), fontSize: 12)),
+                      label: Text(strings.t('rematch'), style: const TextStyle(color: Color(0xFFF9A826), fontSize: 12)),
                       onPressed: () {
                         SoundManager.playClick();
                         Navigator.pop(context);
@@ -4637,7 +5140,7 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
                   'isFast': moves < 15,
                 });
               },
-              child: const Text('Normal (1x)', style: TextStyle(color: Colors.white54)),
+              child: Text(strings.t('normal_1x'), style: const TextStyle(color: Colors.white54)),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF00E676)),
@@ -4672,7 +5175,7 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
                   'isFast': moves < 15,
                 });
               },
-              child: const Text('Collect 2x ⭐', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+              child: Text(strings.t('collect_2x'), style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
             ),
           ],
         ),
@@ -4680,9 +5183,6 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
     });
   }
 
-  // ==========================================
-  // PET ABILITIES IN ACTION BADGE
-  // ==========================================
   Widget _buildActivePetBadge() {
     if (widget.activePet == 0) return const SizedBox.shrink();
     final bool isDragon = widget.activePet == 1;
@@ -4778,7 +5278,12 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
                   children: [
                     Text(
                       '💀 Alive: $playersAlive/100',
-                      style: const TextStyle(color: Colors.purpleAccent, fontWeight: FontWeight.bold, fontSize: 16),
+                      style: const TextStyle(
+                        color: Colors.purpleAccent,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                        fontFeatures: [FontFeature.tabularFigures()],
+                      ),
                     ),
                     Text(currentKillfeed, style: const TextStyle(color: Colors.white70, fontSize: 12)),
                   ],
@@ -4809,6 +5314,7 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
+                          fontFeatures: const [FontFeature.tabularFigures()],
                           color: isFrozen ? Colors.lightBlue : (timeLeft <= 7 ? Colors.redAccent : Colors.greenAccent),
                         ),
                       ),
@@ -4899,6 +5405,7 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
                         children: List.generate(grid[rowIdx].length, (colIdx) {
                           final tile = grid[rowIdx][colIdx];
                           final isEmpty = tile.type == 'empty';
+                          final bool isConnected = illuminatedPaths.contains('$rowIdx,$colIdx');
                           const double tileSize = 60;
 
                           return GestureDetector(
@@ -4916,6 +5423,9 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
                                             ? const Color(0xFF001E1D)
                                             : const Color(0xFF25253D))),
                                 borderRadius: BorderRadius.circular(16),
+                                border: !isEmpty && isConnected
+                                    ? Border.all(color: widget.themeColor.withOpacity(0.45), width: 1.2)
+                                    : null,
                               ),
                               alignment: Alignment.center,
                               child: isEmpty
@@ -4926,6 +5436,7 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
                                       child: CustomPathWidget(
                                         tile: tile,
                                         isSolved: isSolved,
+                                        isConnected: isConnected,
                                         size: tileSize,
                                         themeColor: widget.themeColor,
                                         tileStyle: widget.tileStyle,
@@ -4950,6 +5461,7 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
 class CustomPathWidget extends StatelessWidget {
   final TileModel tile;
   final bool isSolved;
+  final bool isConnected;
   final double size;
   final Color themeColor;
   final TileStyle tileStyle;
@@ -4958,6 +5470,7 @@ class CustomPathWidget extends StatelessWidget {
     super.key,
     required this.tile,
     required this.isSolved,
+    this.isConnected = false,
     required this.size,
     required this.themeColor,
     required this.tileStyle,
@@ -4965,10 +5478,11 @@ class CustomPathWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Color activeColor = tileStyle == TileStyle.neon ? Colors.cyanAccent : themeColor;
     final Color pathColor = tile.isGolden
         ? const Color(0xFFF9A826)
-        : (isSolved
-            ? (tileStyle == TileStyle.neon ? Colors.cyanAccent : themeColor)
+        : (isSolved || isConnected
+            ? activeColor
             : (tileStyle == TileStyle.wooden ? const Color(0xFF8D6E63) : const Color(0xFF4A4A6A)));
     final double thickness = size * 0.25;
     return Stack(
